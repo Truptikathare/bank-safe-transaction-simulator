@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BankSafe - Smart Banking Transaction Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- INTRODUCTION PAGE -->
+  <section class="intro-page" id="introPage">
+    <div class="intro-content">
+      <p class="intro-kicker">OPERATING SYSTEM PRINCIPLES &amp; PROGRAMMING</p>
+      <h1>BankSafe</h1>
+      <h2>Smart Banking Transaction Simulator</h2>
+
+      <p class="intro-summary">
+        This project demonstrates process synchronization in a banking
+        environment. Two ATM terminals access one shared bank account.
+        The simulation shows how a semaphore controls access to the account
+        and helps prevent race conditions.
+      </p>
+
+      <div class="student-details">
+        <p class="details-heading">PROJECT SUBMITTED BY</p>
+        <h3>Trupti Kathare</h3>
+        <p>Division: <strong>H</strong></p>
+        <p>USN: <strong>01FE26BCS725</strong></p>
+        <p>Department: Computer Science and Engineering</p>
+      </div>
+
+      <div class="intro-explanation">
+        <h3>About this activity</h3>
+        <p>
+          In this activity, ATM Terminal 01 and ATM Terminal 02 represent
+          processes that access the same bank balance, which is a shared
+          resource. In Safe Mode, a semaphore acts like a lock. Only one
+          ATM transaction can update the balance at a time, while another
+          request waits in the queue. This demonstrates mutual exclusion
+          and process synchronization.
+        </p>
+      </div>
+
+      <a class="start-button" href="#dashboard">Start Activity &rarr;</a>
+    </div>
+  </section>
+
+  <!-- ORIGINAL-STYLE BANKING SIMULATOR -->
+  <main class="app" id="dashboard">
+    <header class="brand-row">
+      <div class="brand-mark">B</div>
+      <div class="brand-name">
+        BANKSAFE
+        <small>SMART BANKING SIMULATOR</small>
+      </div>
+      <span class="top-tag">OSPP &bull; EXPERIMENT 06</span>
+    </header>
+
+    <section class="welcome-row">
+      <div>
+        <p class="eyebrow">BANKING RESOURCE MANAGEMENT</p>
+        <h1>Welcome to <span>BankSafe</span></h1>
+        <p class="subheading">Experience secure banking through process synchronization.</p>
+      </div>
+      <div class="experiment-card">
+        <small>SIMULATION</small>
+        <strong>OSPP &bull; EXPERIMENT 06</strong>
+      </div>
+    </section>
+
+    <section class="account-card">
+      <div>
+        <p class="card-label">SHARED BANK ACCOUNT</p>
+        <h2>Account Holder: Alex Morgan</h2>
+        <p class="account-number">Account No: XXXX XXXX 2048</p>
+        <p class="balance-label">Available Balance</p>
+        <h2 class="balance" id="balance">₹50,000</h2>
+      </div>
+      <div class="card-diamond">◆</div>
+      <span class="live-dot">Live balance</span>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <p>Total Deposits</p>
+        <h2 id="totalDeposits">₹0</h2>
+        <small>Successful deposits</small>
+      </article>
+      <article class="stat-card">
+        <p>Total Withdrawals</p>
+        <h2 id="totalWithdrawals">₹0</h2>
+        <small>Successful withdrawals</small>
+      </article>
+      <article class="stat-card">
+        <p>Transactions</p>
+        <h2 id="totalTransactions">0</h2>
+        <small>Completed operations</small>
+      </article>
+      <article class="stat-card">
+        <p>Waiting Requests</p>
+        <h2 id="waitingRequests">0</h2>
+        <small>In the request queue</small>
+      </article>
+    </section>
+
+    <section class="section-block">
+      <div class="section-title-row">
+        <div>
+          <p class="eyebrow">TRANSACTION CONTROL</p>
+          <h2>ATM Terminals</h2>
+        </div>
+        <button class="reset-button" id="resetButton" type="button">↻ Reset Simulation</button>
+      </div>
+
+      <div class="atm-grid">
+        <article class="atm-card">
+          <div class="atm-heading">
+            <span class="atm-avatar">A1</span>
+            <div class="atm-name">
+              <h3>ATM Terminal 01</h3>
+              <p>North Branch</p>
+            </div>
+            <span class="atm-status" id="status1">IDLE</span>
+          </div>
+          <label for="amount1">Transaction Amount (₹)</label>
+          <input type="number" id="amount1" min="1" step="1" placeholder="Enter amount">
+          <div class="atm-actions">
+            <button class="deposit-button" id="deposit1" type="button">＋ Deposit</button>
+            <button class="withdraw-button" id="withdraw1" type="button">－ Withdraw</button>
+          </div>
+          <p class="atm-note" id="note1">Ready for transaction.</p>
+        </article>
+
+        <article class="atm-card">
+          <div class="atm-heading">
+            <span class="atm-avatar green">A2</span>
+            <div class="atm-name">
+              <h3>ATM Terminal 02</h3>
+              <p>South Branch</p>
+            </div>
+            <span class="atm-status" id="status2">IDLE</span>
+          </div>
+          <label for="amount2">Transaction Amount (₹)</label>
+          <input type="number" id="amount2" min="1" step="1" placeholder="Enter amount">
+          <div class="atm-actions">
+            <button class="deposit-button" id="deposit2" type="button">＋ Deposit</button>
+            <button class="withdraw-button" id="withdraw2" type="button">－ Withdraw</button>
+          </div>
+          <p class="atm-note" id="note2">Ready for transaction.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <p class="eyebrow">SYNCHRONIZATION MONITOR</p>
+      <h2 class="section-heading">Semaphore Control Center</h2>
+      <div class="monitor-grid">
+        <article class="monitor-card lock-card">
+          <h3>Resource Lock</h3>
+          <div class="lock-circle" id="lockCircle"><span id="lockIcon">🔓</span></div>
+          <h3 class="lock-state unlocked" id="lockState">UNLOCKED</h3>
+          <p id="lockDescription">No ATM is accessing the account.</p>
+          <div class="semaphore-bar">
+            <span>Semaphore value</span>
+            <strong id="semaphoreValue">1</strong>
+          </div>
+        </article>
+        <article class="monitor-card queue-card">
+          <h3>Request Queue</h3>
+          <p class="muted">Transactions waiting for account access</p>
+          <div id="queueList" class="queue-list">No pending requests.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="mode-card">
+      <div>
+        <p class="eyebrow">EXPERIMENT MODE</p>
+        <h2>Synchronization Mode</h2>
+        <p class="muted">Compare transactions with and without semaphore protection.</p>
+      </div>
+      <div class="mode-select-wrap">
+        <select id="modeSelect">
+          <option value="safe">Safe Mode – Semaphore ON</option>
+          <option value="unsafe">Unsafe Mode – Semaphore OFF</option>
+        </select>
+        <small id="modeDescription">Transactions are processed one at a time.</small>
+      </div>
+    </section>
+
+    <section class="history-card">
+      <div class="section-title-row">
+        <div>
+          <p class="eyebrow">LIVE ACTIVITY</p>
+          <h2>Transaction History</h2>
+        </div>
+        <small class="recent-label">RECENT EVENTS</small>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>TIME</th><th>ATM</th><th>TYPE</th><th>AMOUNT</th><th>STATUS</th></tr>
+          </thead>
+          <tbody id="historyBody">
+            <tr><td colspan="5" class="empty-row">No transactions yet. Start using an ATM.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="how-card">
+      <h2>How BankSafe Works</h2>
+      <div class="steps-grid">
+        <article><strong>01. Request</strong><p>An ATM requests access to the shared bank account.</p></article>
+        <article><strong>02. Wait / Lock</strong><p>The semaphore allows only one transaction to update the balance at a time.</p></article>
+        <article><strong>03. Update</strong><p>The deposit or withdrawal is performed.</p></article>
+        <article><strong>04. Release</strong><p>The lock is released so the next waiting ATM can proceed.</p></article>
+      </div>
+    </section>
+
+    <footer>BankSafe &bull; Operating Systems Principles &amp; Practice &bull; 2026–27</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
